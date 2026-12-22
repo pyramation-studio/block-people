@@ -42,7 +42,7 @@ drawn on the face and the body, and the pieces that clip on: hair, a hat, a bear
 
 | Setting | Meaning |
 | --- | --- |
-| `kind` | One of forty-four characters, each a set of the settings below: `pal`, `vendor`, `racer`, `wizard`, `pirate`, `astronaut` and the rest (`blockKinds` in `src/block.ts`). |
+| `kind` | One of forty-three characters, each a set of the settings below: `pal`, `vendor`, `racer`, `wizard`, `pirate`, `astronaut` and the rest (`blockKinds` in `src/block.ts`). |
 | `pose` | `stand`, `wave`, `cheer`, `walk`, `hold`, `point`, `dance`, `sit`, `shrug`. |
 | `face`, `glasses`, `whiskers`, `extra` | What is drawn on the head. |
 | `hair`, `hat` | What clips on the head. A hat takes the place of short hair. |

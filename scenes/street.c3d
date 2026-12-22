@@ -183,15 +183,6 @@ name firefighter
 position 0 0.15 0
 roughness 0.3
 connect /geo/firefighter/geometry /obj/firefighter/geometry
-add /geo/clown blockCharacter
-set kind clown
-set height 1.6
-add geo
-name clown
-position -3 0.15 7.9
-rotate 200 0 1 0
-roughness 0.3
-connect /geo/clown/geometry /obj/clown/geometry
 add /geo/royal blockCharacter
 set kind royal
 set height 1.6

@@ -90,11 +90,6 @@ export const blockKinds: PartKinds = {
     choices: { pose: 'stand', face: 'smirk', hair: 'long', hat: 'crown', print: 'star' },
     colors: { skinColor: '#c48a5e', color: '#6a3fa8', printColor: '#f4c531', hatColor: '#f4c531', accentColor: '#e0453f', pantsColor: '#3d2466', hairColor: '#2a1a14' },
   },
-  clown: {
-    about: 'Curly orange hair, a red nose, a pointed hat, a bow tie and a balloon.', numbers: usual,
-    choices: { pose: 'hold', face: 'grin', extra: 'nose', hair: 'curly', hat: 'party', print: 'bowtie', holds: 'balloon' },
-    colors: { color: '#38b6c4', printColor: '#f06aa0', accentColor: '#f4c531', hatColor: '#e0453f', pantsColor: '#f4c531', shoeColor: '#d8372b', hairColor: '#f07a1c', heldColor: '#e0453f' },
-  },
   scientist: {
     about: 'In a white coat and a tie, hair in a bun, round glasses, astonished by a result.', numbers: usual,
     choices: { pose: 'shrug', face: 'surprised', glasses: 'round', hair: 'bun', print: 'tie' },
