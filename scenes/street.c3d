@@ -271,18 +271,18 @@ set glass clear
 set people 0
 add geo
 name taxi
-position 0 0 5.2
+position 0 0 1.9
 rotate 0 0 1 0
 roughness 0.25
-expr /obj/taxi/tx "-52 + $T * 8"
+expr /obj/taxi/tx "-46 + $T * 7"
 connect /geo/taxi/geometry /obj/taxi/geometry
 add geo
 name taxi-glass
-position 0 0 5.2
+position 0 0 1.9
 rotate 0 0 1 0
 diffuse 1 1 1 0.25
 roughness 0.1
-expr /obj/taxi-glass/tx "-52 + $T * 8"
+expr /obj/taxi-glass/tx "-46 + $T * 7"
 connect /geo/taxi/glass /obj/taxi-glass/geometry
 add /geo/taxi-driver blockCharacter
 set kind officer
@@ -291,8 +291,8 @@ set height 1.15
 set turns {"armL": [-70, 0, 6], "armR": [-70, 0, -6]}
 add geo
 name taxi-driver
-position 0 0.32 4.8
+position 0 0.32 1.5
 rotate 90 0 1 0
 roughness 0.3
-expr /obj/taxi-driver/tx "-52.25 + $T * 8"
+expr /obj/taxi-driver/tx "-46.25 + $T * 7"
 connect /geo/taxi-driver/geometry /obj/taxi-driver/geometry
