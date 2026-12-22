@@ -1,0 +1,307 @@
+world origin 37.7749 -122.4194 10
+world timezone America/Los_Angeles
+world datetime 2026-06-18T15:30:00-07:00
+include skies/fair.c3d
+view transform agx
+display none
+
+# Block characters out in a San Francisco neighbourhood: walking its sidewalks and driving its streets.
+#   constructive-3d view scenes/street.c3d --use assets/block-people.mjs
+# The streets' own people and traffic are switched off; everyone here is a block character.
+
+s Cam0
+position -13 3.1 6.2
+camera lookat 6 0.9 7.6
+fovy 50
+zfar 4000
+
+add /geo/ground surfacePattern
+set kind concrete
+set width 600
+set depth 600
+add geo
+name ground
+position 0 -0.03 0
+connect /geo/ground/geometry /obj/ground/geometry
+
+add /geo/town streetGrid
+set columns 3
+set rows 2
+set width 96
+set depth 60
+set street main
+set control stop
+set people 0
+set traffic 0
+set cars 0.5
+add geo
+name town
+connect /geo/town/geometry /obj/town/geometry
+
+add /geo/houses buildingRow
+connect /geo/town/lots /geo/houses/points
+add geo
+name houses
+roughness 0.85
+connect /geo/houses/geometry /obj/houses/geometry
+add geo
+name glass
+roughness 0.08
+connect /geo/houses/glass /obj/glass/geometry
+
+add /geo/tree plant
+set kind tree
+set height 7
+set spread 5
+add /geo/trees copy
+set orient none
+set instances on
+connect /geo/town/trees /geo/trees/points
+connect /geo/tree/geometry /geo/trees/geometry
+add geo
+name trees
+connect /geo/trees/geometry /obj/trees/geometry
+
+# Those who walk: each along a path on a sidewalk, there and back, in step with how far it has gone.
+add /geo/pal blockCharacter
+set kind pal
+set height 1.6
+set path [[-40, 9.0], [40, 9.0]]
+expr /geo/pal/travel "28 + $T * 0.9"
+add geo
+name pal
+position 0 0.15 0
+roughness 0.3
+connect /geo/pal/geometry /obj/pal/geometry
+add /geo/vendor blockCharacter
+set kind vendor
+set height 1.6
+set path [[40, 8.2], [-40, 8.2]]
+expr /geo/vendor/travel "44 + $T * 0.8"
+add geo
+name vendor
+position 0 0.15 0
+roughness 0.3
+connect /geo/vendor/geometry /obj/vendor/geometry
+add /geo/builder blockCharacter
+set kind builder
+set height 1.6
+set path [[-40, 10.2], [40, 10.2]]
+expr /geo/builder/travel "46 + $T * 0.85"
+add geo
+name builder
+position 0 0.15 0
+roughness 0.3
+connect /geo/builder/geometry /obj/builder/geometry
+add /geo/granny blockCharacter
+set kind granny
+set height 1.6
+set path [[40, 9.4], [-40, 9.4]]
+expr /geo/granny/travel "24 + $T * 0.6"
+add geo
+name granny
+position 0 0.15 0
+roughness 0.3
+connect /geo/granny/geometry /obj/granny/geometry
+add /geo/kid blockCharacter
+set kind kid
+set height 1.6
+set path [[-40, 8.4], [40, 8.4]]
+expr /geo/kid/travel "20 + $T * 1.1"
+add geo
+name kid
+position 0 0.15 0
+roughness 0.3
+connect /geo/kid/geometry /obj/kid/geometry
+add /geo/wizard blockCharacter
+set kind wizard
+set height 1.6
+set path [[40, -8.6], [-40, -8.6]]
+expr /geo/wizard/travel "46 + $T * 0.8"
+add geo
+name wizard
+position 0 0.15 0
+roughness 0.3
+connect /geo/wizard/geometry /obj/wizard/geometry
+add /geo/pirate blockCharacter
+set kind pirate
+set height 1.6
+set path [[-40, -9.6], [40, -9.6]]
+expr /geo/pirate/travel "44 + $T * 0.9"
+add geo
+name pirate
+position 0 0.15 0
+roughness 0.3
+connect /geo/pirate/geometry /obj/pirate/geometry
+add /geo/astronaut blockCharacter
+set kind astronaut
+set height 1.6
+set path [[40, -8.2], [-40, -8.2]]
+expr /geo/astronaut/travel "26 + $T * 0.7"
+add geo
+name astronaut
+position 0 0.15 0
+roughness 0.3
+connect /geo/astronaut/geometry /obj/astronaut/geometry
+add /geo/cowboy blockCharacter
+set kind cowboy
+set height 1.6
+set path [[-40, -10.0], [40, -10.0]]
+expr /geo/cowboy/travel "24 + $T * 0.85"
+add geo
+name cowboy
+position 0 0.15 0
+roughness 0.3
+connect /geo/cowboy/geometry /obj/cowboy/geometry
+add /geo/baker blockCharacter
+set kind baker
+set height 1.6
+set path [[40, 10.6], [-40, 10.6]]
+expr /geo/baker/travel "48 + $T * 0.8"
+add geo
+name baker
+position 0 0.15 0
+roughness 0.3
+connect /geo/baker/geometry /obj/baker/geometry
+add /geo/robot blockCharacter
+set kind robot
+set height 1.6
+set path [[-40, -9.0], [40, -9.0]]
+expr /geo/robot/travel "64 + $T * 0.75"
+add geo
+name robot
+position 0 0.15 0
+roughness 0.3
+connect /geo/robot/geometry /obj/robot/geometry
+add /geo/firefighter blockCharacter
+set kind firefighter
+set height 1.6
+set path [[40, 9.8], [-40, 9.8]]
+expr /geo/firefighter/travel "14 + $T * 0.95"
+add geo
+name firefighter
+position 0 0.15 0
+roughness 0.3
+connect /geo/firefighter/geometry /obj/firefighter/geometry
+add /geo/clown blockCharacter
+set kind clown
+set height 1.6
+add geo
+name clown
+position -3 0.15 7.9
+rotate 200 0 1 0
+roughness 0.3
+connect /geo/clown/geometry /obj/clown/geometry
+add /geo/royal blockCharacter
+set kind royal
+set height 1.6
+add geo
+name royal
+position 2.5 0.15 10.8
+rotate 170 0 1 0
+roughness 0.3
+connect /geo/royal/geometry /obj/royal/geometry
+add /geo/barista blockCharacter
+set kind barista
+set height 1.6
+add geo
+name barista
+position 7 0.15 -7.8
+rotate 20 0 1 0
+roughness 0.3
+connect /geo/barista/geometry /obj/barista/geometry
+
+# Those who drive: a car with nobody of its own aboard, a block character sitting in it, and both moved together.
+add /geo/convertible car
+set kind convertible
+set glass clear
+set people 0
+add geo
+name convertible
+position 0 0 1.9
+rotate 0 0 1 0
+roughness 0.25
+expr /obj/convertible/tx "-30 + $T * 7"
+connect /geo/convertible/geometry /obj/convertible/geometry
+add geo
+name convertible-glass
+position 0 0 1.9
+rotate 0 0 1 0
+diffuse 1 1 1 0.25
+roughness 0.1
+expr /obj/convertible-glass/tx "-30 + $T * 7"
+connect /geo/convertible/glass /obj/convertible-glass/geometry
+add /geo/convertible-driver blockCharacter
+set kind racer
+set pose sit
+set height 1.15
+set turns {"armL": [-70, 0, 6], "armR": [-70, 0, -6]}
+add geo
+name convertible-driver
+position 0 0.32 1.5
+rotate 90 0 1 0
+roughness 0.3
+expr /obj/convertible-driver/tx "-30.25 + $T * 7"
+connect /geo/convertible-driver/geometry /obj/convertible-driver/geometry
+add /geo/pickup car
+set kind pickup
+set glass clear
+set people 0
+add geo
+name pickup
+position 0 0 -1.9
+rotate 180 0 1 0
+roughness 0.25
+expr /obj/pickup/tx "34 + $T * -6"
+connect /geo/pickup/geometry /obj/pickup/geometry
+add geo
+name pickup-glass
+position 0 0 -1.9
+rotate 180 0 1 0
+diffuse 1 1 1 0.25
+roughness 0.1
+expr /obj/pickup-glass/tx "34 + $T * -6"
+connect /geo/pickup/glass /obj/pickup-glass/geometry
+add /geo/pickup-driver blockCharacter
+set kind farmer
+set pose sit
+set height 1.15
+set turns {"armL": [-70, 0, 6], "armR": [-70, 0, -6]}
+add geo
+name pickup-driver
+position 0 0.32 -1.5
+rotate -90 0 1 0
+roughness 0.3
+expr /obj/pickup-driver/tx "34.25 + $T * -6"
+connect /geo/pickup-driver/geometry /obj/pickup-driver/geometry
+add /geo/taxi car
+set kind taxi
+set glass clear
+set people 0
+add geo
+name taxi
+position 0 0 5.2
+rotate 0 0 1 0
+roughness 0.25
+expr /obj/taxi/tx "-52 + $T * 8"
+connect /geo/taxi/geometry /obj/taxi/geometry
+add geo
+name taxi-glass
+position 0 0 5.2
+rotate 0 0 1 0
+diffuse 1 1 1 0.25
+roughness 0.1
+expr /obj/taxi-glass/tx "-52 + $T * 8"
+connect /geo/taxi/glass /obj/taxi-glass/geometry
+add /geo/taxi-driver blockCharacter
+set kind officer
+set pose sit
+set height 1.15
+set turns {"armL": [-70, 0, 6], "armR": [-70, 0, -6]}
+add geo
+name taxi-driver
+position 0 0.32 4.8
+rotate 90 0 1 0
+roughness 0.3
+expr /obj/taxi-driver/tx "-52.25 + $T * 8"
+connect /geo/taxi-driver/geometry /obj/taxi-driver/geometry
